@@ -1,0 +1,16 @@
+==============================================================================
+uninitialised SBUF read: nki.simulate vs device
+versions: {"python": "3.12.3", "numpy": "2.5.5", "nki": "0.8.0+44686950052.g5b291982", "neuronx-cc": "2.29.16866.0+afdc7c06", "nrtpy": "2.36.8+bc66b3e0", "libnrt": "libnrt.so.2.36.8.0"}
+==============================================================================
+nki.simulate, peek:               NaN 100.0 %, most common finite values []
+compile of peek: accepted, no warning or error
+compiled-program simulation (opt-in, not run by default): (DMACopy: I-1_inst__I-5-0)Source Kernel "__main__.peek"File "/tmp/r/run.py",line 40 [INTERNAL_ERROR] [NCC_ISIM019] Uninitialized read: I-1_inst__I-5-0
+device, peek right after load:    NaN   0.0 %, most common finite values [(0.0, 1048576)]
+device, peek after fill(7.0):     NaN   0.0 %, most common finite values [(7.0, 1048576)]
+
+share of the never-written tile that reads 7.0 (left by the previous kernel): 100.0 %
+
+VERDICT: REPRODUCED -- nki.simulate returns NaN; the device returns the previous kernel's data, no error anywhere
+2026-Dec-17 07:37:00.418657     8:8     ERROR   ENC:ncclFiniPlugin                          NCCL init error: Error opening libnccom.so, cannot use collective operations! Please set LD_LIBRARY_PATH to library location. Error: libnccom.so: cannot open shared object file: No such file or directory
+Please make sure to install correct version of aws-neuronx-collectives; for detailed installation instructions visit Neuron documentation
+
